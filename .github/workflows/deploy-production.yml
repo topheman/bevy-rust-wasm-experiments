@@ -37,11 +37,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    - uses: actions-rs/toolchain@v1
-      with:
-        toolchain: stable
-        target: wasm32-unknown-unknown
-        override: true
+    - name: Install the Rust toolchain pinned in rust-toolchain.toml
+      run: rustup toolchain install --no-self-update
+    - run: rustc --version
     - name: install wasm-bindgen-cli
       run: |
         cargo install wasm-bindgen-cli@0.2.114
