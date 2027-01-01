@@ -23,12 +23,12 @@ jobs:
     - uses: actions/checkout@v3
     - name: Generate fake ./www/public/out content
       run: sh ./fake-build-wasm.sh
-    - name: Cache wasm-bindgen output
-      uses: actions/cache@v3
+    # Save only: restoring an earlier run's output here would overwrite the wasm just built
+    - name: Save wasm-bindgen output for build-www
+      uses: actions/cache/save@v3
       with:
         path: www/public/out
         key: wasm-${{ github.run_id }}
-        restore-keys: wasm-
 
   build-wasm:
 
@@ -41,20 +41,18 @@ jobs:
     - name: Install the Rust toolchain pinned in rust-toolchain.toml
       run: rustup toolchain install --no-self-update
     - run: rustc --version
-    - name: install wasm-bindgen-cli
-      run: |
-        cargo install wasm-bindgen-cli@0.2.114
-    - name: install wasm-opt
-      run: |
-        cargo install wasm-opt
+    - name: Cache the compiled Cargo dependencies
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+    - name: Install wasm-bindgen and wasm-opt
+      uses: ./.github/actions/install-wasm-tools
     - name: Build
       run: make wasm-build-opt
-    - name: Cache wasm-bindgen output
-      uses: actions/cache@v3
+    # Save only: restoring an earlier run's output here would overwrite the wasm just built
+    - name: Save wasm-bindgen output for build-www
+      uses: actions/cache/save@v3
       with:
         path: www/public/out
         key: wasm-${{ github.run_id }}
-        restore-keys: wasm-
 
   build-www:
 

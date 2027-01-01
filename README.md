@@ -54,7 +54,7 @@ rustup toolchain install
 
 # Mandatory crates
 cargo install wasm-bindgen-cli@0.2.114 # cli for wasm-bindgen implementation shipped in Cargo.toml
-cargo install wasm-opt # cli that optimizes wasm payload
+cargo install wasm-opt@0.133.0 # cli that optimizes wasm payload
 
 # Optional crates for development
 cargo install wasm-server-runner # https://github.com/jakobhellermann/wasm-server-runner
