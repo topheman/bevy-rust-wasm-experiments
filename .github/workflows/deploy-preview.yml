@@ -23,12 +23,12 @@ jobs:
     - uses: actions/checkout@v3
     - name: Generate fake ./www/public/out content
       run: sh ./fake-build-wasm.sh
-    - name: Cache wasm-bindgen output
-      uses: actions/cache@v3
+    # Save only: restoring an earlier run's output here would overwrite the wasm just built
+    - name: Save wasm-bindgen output for build-www
+      uses: actions/cache/save@v3
       with:
         path: www/public/out
         key: wasm-${{ github.run_id }}
-        restore-keys: wasm-
 
   build-wasm:
 
@@ -47,12 +47,12 @@ jobs:
       uses: ./.github/actions/install-wasm-tools
     - name: Build
       run: make wasm-build-opt
-    - name: Cache wasm-bindgen output
-      uses: actions/cache@v3
+    # Save only: restoring an earlier run's output here would overwrite the wasm just built
+    - name: Save wasm-bindgen output for build-www
+      uses: actions/cache/save@v3
       with:
         path: www/public/out
         key: wasm-${{ github.run_id }}
-        restore-keys: wasm-
 
   build-www:
 
