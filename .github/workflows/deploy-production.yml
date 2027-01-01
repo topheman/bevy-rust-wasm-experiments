@@ -40,12 +40,10 @@ jobs:
     - name: Install the Rust toolchain pinned in rust-toolchain.toml
       run: rustup toolchain install --no-self-update
     - run: rustc --version
-    - name: install wasm-bindgen-cli
-      run: |
-        cargo install wasm-bindgen-cli@0.2.114
-    - name: install wasm-opt
-      run: |
-        cargo install wasm-opt
+    - name: Cache the compiled Cargo dependencies
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+    - name: Install wasm-bindgen and wasm-opt
+      uses: ./.github/actions/install-wasm-tools
     - name: Build
       run: make wasm-build-opt
     - name: Cache wasm-bindgen output
