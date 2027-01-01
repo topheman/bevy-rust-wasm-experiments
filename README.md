@@ -44,13 +44,13 @@ A [Makefile](Makefile) is available with a list of tasks.
 ### Prerequisites
 
 - node@>=18
-- rust@>=1.67.0
+- [rustup](https://rustup.rs): it reads the Rust version, the WebAssembly target and the components from [rust-toolchain.toml](rust-toolchain.toml)
 
 ### Setup
 
 ```sh
-# If you haven't yet, wasm support to your rust installation
-rustup target install wasm32-unknown-unknown
+# Rust toolchain pinned in rust-toolchain.toml, with WebAssembly support
+rustup toolchain install
 
 # Mandatory crates
 cargo install wasm-bindgen-cli@0.2.114 # cli for wasm-bindgen implementation shipped in Cargo.toml
