@@ -92,7 +92,7 @@ cargo run
 You can compile in watch mode, thanks to [cargo-watch](https://github.com/watchexec/cargo-watch) and [bevy dynamic linking feature](https://bevy-cheatbook.github.io/setup/bevy-config.html#dynamic-linking):
 
 ```sh
-cargo watch -q -c -x 'run --features bevy/dynamic'
+cargo watch -q -c -x 'run --features bevy/dynamic_linking'
 # `make desktop-dev-watch` is an alias for 👆
 ```
 
